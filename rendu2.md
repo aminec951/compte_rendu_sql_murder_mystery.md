@@ -24,19 +24,17 @@ FROM market_trades
 WHERE execution_ts < received_ts;
 ```
 # Résultat :
-Une seule transaction correspond à ce critère.
-Cette transaction est considérée comme l’événement anormal (le krach).
+Une seule transaction correspond à ce critère et c est TRD-2025-X99Cette transaction est considérée comme l’événement anormal (le krach).
 
-## Étape 4 : Exploration des transactions des courtiers 
-Les transactions du marché étant trop larges, j’ai analysé la table broker_trades qui contient les opérations des courtiers.
-On observe plusieurs transactions réalisées par le broker BRK-999, dont certaines partagent le même horodatage, ce qui peut indiquer une activité inhabituelle.
+## Étape 4 :Identification du terminal impliqué 
+À partir de cette transaction impossible, j’ai identifié le terminal depuis lequel elle a été initiée.
 ```sql
-SELECT *
-FROM broker_trades
-LIMIT 10;
+SELECT terminal_id
+FROM market_trades
+WHERE execution_ts < received_ts;
 ```
 # Résultat :
-Le terminal identifié est WS-NY-042.
+Le terminal identifié est WS-NY-042,le même que celui utilisé par Julian Thorne.
 
 ## Étape 5 : Analyse temporelle des transactions des courtiers
 J’ai ensuite observé l’ordre et l’horodatage des transactions pour vérifier s’il existait des incohérences ou des opérations exécutées simultanément.
@@ -83,4 +81,4 @@ Un seul véhicule correspond à ces critères : la plaque K42-998.
 ## Conclusion
 
 L’enquête montre que la transaction impossible provient du terminal WS-NY-042, utilisé par Julian Thorne.
-L’analyse du parking révèle qu’un véhicule, immatriculé K42-998, est entré plusieurs jours avant l’événement et est sorti juste après, ce qui indique une fuite préparée.
+L’analyse du parking révèle qu’un véhicule, immatriculé K42-998, est entré plusieurs jours avant l’événement et est sorti juste après, ce qui indique une fuite préparée. Et que l identifiant de la transac c est TRD-2025-X99.
